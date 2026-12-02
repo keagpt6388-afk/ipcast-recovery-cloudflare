@@ -1,0 +1,22 @@
+{
+  "name": "ipcast-recovery-cf",
+  "private": true,
+  "description": "IPCAST public read-only site on Workers Free and Static Assets",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "check": "tsc --noEmit",
+    "dry-run": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "snapshot": "node tools/snapshot.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.169.1"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true
+  }
+}
