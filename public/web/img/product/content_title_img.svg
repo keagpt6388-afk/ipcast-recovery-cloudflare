@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+  <defs>
+    <style>
+      .a {
+        fill: #5400cc;
+      }
+
+      .b {
+        fill: #08c8ef;
+      }
+
+      .c {
+        fill: #f0f;
+      }
+
+      .d {
+        fill: #8b11f1;
+      }
+    </style>
+  </defs>
+  <title>content_title_img</title>
+  <g>
+    <g>
+      <rect class="a" width="30" height="30"/>
+      <rect class="b" x="30" width="30" height="30"/>
+    </g>
+    <rect class="c" y="30" width="30" height="30"/>
+    <rect class="d" x="30" y="30" width="30" height="30"/>
+  </g>
+</svg>

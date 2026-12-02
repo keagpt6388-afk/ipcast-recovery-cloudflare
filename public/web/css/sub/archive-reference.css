@@ -1,0 +1,76 @@
+@charset "utf-8";
+
+/* 표준/ICT 화면 공통: 보존된 보고서 자료(아카이브 참고) 영역. ict.css 의 1200px 고정폭을 이 영역에서만 보완한다. */
+.ar-wrap, .ar-wrap * { box-sizing: border-box; }
+.ar-wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 16px 60px; font-family: 'Noto Sans KR','Malgun Gothic','Dotum',sans-serif; color: #333; word-break: break-word; overflow-wrap: anywhere; }
+.ar-wrap button, .ar-wrap input { font-family: inherit; }
+
+.ar-notice-box { margin: 10px 0 30px; padding: 28px 24px; border: 1px solid #dee3eb; border-radius: 4px; background: #f7f9fc; text-align: center; }
+.ar-heading { font-size: 2rem; line-height: 1.5; font-weight: 600; color: #0e205b; }
+.ar-text { margin-top: 8px; font-size: 1.4rem; line-height: 1.6; color: #333; }
+.ar-muted { color: #666; font-size: 1.3rem; }
+
+.ar-section { margin-top: 30px; padding-top: 24px; border-top: 1px solid #dee3eb; }
+.ar-title { font-size: 1.8rem; line-height: 1.5; font-weight: 600; color: #0e205b; }
+.ar-sub-title { margin-top: 24px; font-size: 1.5rem; font-weight: 600; color: #222; }
+.ar-sub-title.small { font-size: 1.4rem; }
+.ar-count { font-weight: 400; color: #666; }
+
+.ar-intro-list { margin-top: 12px; padding: 0; list-style: none; }
+.ar-intro-list li { padding: 8px 0; line-height: 1.6; font-size: 1.4rem; }
+.ar-source { display: block; margin-top: 2px; font-size: 1.2rem; color: #666; }
+.ar-source a, .ar-links a { text-decoration: underline; color: #0a44dc; }
+
+.ar-snap-list { margin-top: 14px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.ar-snap-list li { flex: 1 1 220px; min-width: 0; }
+.ar-snap-btn { display: block; width: 100%; padding: 10px 12px; text-align: left; border: 1px solid #c7ced9; border-radius: 4px; background: #fff; cursor: pointer; }
+.ar-snap-btn.selected { border-color: #0e205b; background: #eef2fb; box-shadow: inset 0 0 0 1px #0e205b; }
+.ar-snap-id { display: inline-block; margin-right: 6px; font-weight: 700; color: #0e205b; }
+.ar-snap-meta { display: block; font-size: 1.2rem; color: #666; }
+.ar-snap-title { display: block; margin-top: 2px; font-size: 1.3rem; color: #333; }
+
+.ar-detail { margin-top: 20px; }
+.ar-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.ar-links .ar-link-main { display: inline-block; padding: 8px 18px; border-radius: 3px; background: #0e205b; color: #fff; text-decoration: none; font-size: 1.4rem; }
+.ar-origin { margin-top: 10px; }
+
+.ar-search { margin-top: 18px; }
+.ar-label { display: block; margin-bottom: 4px; font-size: 1.3rem; font-weight: 600; }
+.ar-input { width: 100%; max-width: 420px; height: 38px; padding: 0 10px; border: 1px solid #c7ced9; border-radius: 3px; font-size: 1.4rem; }
+
+.ar-block { margin-top: 12px; }
+.ar-breadcrumb { margin-top: 10px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 1.4rem; }
+.ar-breadcrumb li + li:before { content: '>'; margin: 0 8px; color: #999; }
+.ar-cate-list { margin-top: 10px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.ar-cate-btn { padding: 6px 12px; border: 1px solid #c7ced9; border-radius: 14px; background: #fff; cursor: pointer; font-size: 1.3rem; }
+.ar-cate-btn.selected { border-color: #0e205b; background: #eef2fb; }
+
+.ar-tree { margin-top: 10px; padding: 0; list-style: none; }
+.ar-tree li { margin: 0; }
+.ar-node { display: flex; align-items: flex-start; width: 100%; padding: 6px 8px; border: 0; border-radius: 3px; background: transparent; text-align: left; font-size: 1.4rem; line-height: 1.5; cursor: pointer; color: #222; }
+.ar-node:hover { background: #f1f4fa; }
+.ar-node.selected { background: #eef2fb; font-weight: 600; color: #0e205b; }
+.ar-flag { margin-left: 6px; font-size: 1.2rem; font-weight: 400; color: #666; }
+.ar-caret { flex: 0 0 18px; width: 18px; color: #0e205b; font-weight: 700; }
+
+.ar-orphan { margin-top: 20px; }
+.ar-panel { margin-top: 18px; padding: 14px 16px; border: 1px solid #dee3eb; border-radius: 4px; background: #fff; }
+
+.ar-wrap a:focus-visible, .ar-wrap button:focus-visible, .ar-wrap input:focus-visible { outline: 2px solid #0e205b; outline-offset: 2px; }
+
+/* 참고 모드 페이지(html.ar-recovery-page, 컨트롤러가 부여)에서만 공통 고정폭(1260/1200px)을 완화한다. LEGACY 화면은 영향 없음. */
+html.ar-recovery-page { min-width: 0; }
+html.ar-recovery-page .header-wrap .header,
+html.ar-recovery-page .header-wrap .sub-nav .sub-area,
+html.ar-recovery-page .banner-wrap .banner-text,
+html.ar-recovery-page .login .login-area { width: 100%; max-width: 1200px; padding-left: 8px; padding-right: 8px; box-sizing: border-box; }
+
+/* 참고 모드에서 탭 메뉴가 1200px 고정폭 때문에 좁은 화면에서 가로로 넘치지 않게 한다 */
+.body-container.recovery-mode .tab-menu { width: 100%; max-width: 1200px; }
+.body-container.recovery-mode .tab-menu ul li { width: auto; min-width: 90px; padding: 0 6px; }
+.body-container.recovery-mode .tab-menu ul li a { line-height: 44px; font-size: 14px; }
+
+@media (max-width: 768px) {
+	.ar-heading { font-size: 1.7rem; }
+	.ar-snap-list li { flex-basis: 100%; }
+}

@@ -1,53 +1,48 @@
-# IPCAST — Cloudflare 무료 이식 골격
+# IPCAST — Cloudflare 무료 이식 (공개 화면 스냅샷)
 
-Workers Free + Static Assets로 공개 읽기 화면을 이식하는 1단계입니다. 실제 업무 화면과 ETSI/KIPRIS API는 아직 이식하지 않았습니다. Java/WAR, Docker, Containers, Durable Objects, MariaDB, D1은 사용하지 않습니다.
+Workers Free + Static Assets 로 공개 읽기 화면을 서빙합니다. Java/WAR, Docker, Containers, Durable Objects, MariaDB, D1 은 사용하지 않습니다. 원격은 `https://github.com/keagpt6388-afk/ipcast-recovery-cloudflare` 이며 연결·푸시는 PM 이 수행합니다.
 
-대상 원격은 `https://github.com/keagpt6388-afk/ipcast-recovery-cloudflare`입니다. 원격 연결·푸시는 PM이 수행하며 이 저장소에는 아직 등록하지 않았습니다.
+## 현재 범위 (2단계)
+- 공개 화면 HTML 40종(질의 변형 포함), 정적 자원 290개(원본 동일), AngularJS 템플릿 15개(서버 렌더 결과), 오류·리다이렉트·robots·sitemap, etsi/kipris 현재 호스팅 응답(403/400).
+- **POST 읽기 API(메뉴·공지·자료실·언어·카테고리)는 아직 이식하지 않았습니다.** 해당 요청은 405 로 응답하므로 화면의 메뉴·목록 부분은 비어 있습니다(다음 단계).
+- etsi/kipris 는 데이터 없이 현재 호스팅과 같은 403 `*_PUBLIC_DISABLED` 본문만 재현합니다.
 
 ## 구조
-
-| 경로 | 역할 |
+|경로|역할|
 |---|---|
-| public/ | 정적 HTML·CSS·이미지. 현재 준비중 안내 한 화면만 포함 |
-| src/index.ts | 헬스 JSON, 읽기 경로, Assets fallback. 후속 단계에서 기존 API 계약에 맞는 읽기 응답 추가 |
-| data/ | 공개 요약 JSON 자리. 현재 업무 데이터 없음 |
-| tools/snapshot.mjs | 승인된 로컬 HTML 복사 도구. 후속 정식 추출 이력용이며 배포 경로에서는 사용하지 않음 |
-| tools/compare-json.mjs | 저장된 두 JSON의 구조·값 비교(네트워크 호출 없음) |
-| tests/ | 로컬 Wrangler 응답 스모크 검사 |
+|public/|정적 자원·HTML 스냅샷(URL 과 같은 경로). `_headers`(Content-Type 재현), `_redirects`(비로그인 302), `404.html`, `_snap/`(질의 변형 스냅샷)|
+|src/index.ts|Worker: 질의 변형 선택, etsi/kipris 고정 응답. 요청마다 본문 변환·외부 호출 없음|
+|src/variants.json, src/responses/|변형 표, 고정 JSON 본문(수집 응답 그대로)|
+|tools/|추출(일회성)·검증·비교 도구, static-manifest.tsv, snapshot-map.tsv|
+|tests/|EXPECTATIONS.md(실행 전 기대값), smoke.test.mjs|
+|MANIFEST.md|출처·해시·가공 목록·제외 목록|
+
+## 라우팅 설계 (무료 요청 한도 보호)
+Static Assets 요청은 무료·무제한이고 Worker 는 계정당 10만 요청/일입니다. `wrangler.jsonc` 의 `run_worker_first` 에는 **질의 문자열로 내용이 달라지는 6개 경로와 etsi/kipris 2개 경로**만 있고, 나머지(루트·대부분의 `.hs` 화면·정적 자원·404·302·robots)는 Worker 를 거치지 않습니다. 404 는 `not_found_handling: "404-page"` 의 `404.html`, 302 는 `_redirects`, `.hs` 의 Content-Type 은 `_headers` 로 처리합니다. Worker 경로는 맵 조회만 하며(CPU 수준 미미) 본문을 변환하지 않습니다.
+
+질의 변형은 질의 문자열이 **정확히 일치**하는 수집 스냅샷을 서빙하고, 없으면 질의 없는 기본 스냅샷, 그것도 없으면 404 입니다(수집하지 않은 `noticeSeq=2` 등은 기본 화면).
+
+알려진 차이(기록): 정적 자원 Content-Type 에 `; charset=utf-8` 이 붙고(css·js), `.ico` 는 `image/x-icon` 으로 맞춤, `xeicon@2.3.3` 경로는 Workers 가 `%40` 으로 307 리다이렉트 후 200, 응답에 Set-Cookie·`Content-Language`·`Last-Modified` 1980 ETag 는 재현하지 않음(클라이언트 JS 가 쿠키를 읽지 않음).
 
 ## 재현 및 로컬 검증
-
-Node.js 22, npm 사용. lockfile을 포함합니다. npm 설치 스크립트는 esbuild/workerd만 명시적으로 허용합니다.
-
+Node.js 22, npm. lockfile 포함. esbuild/workerd 설치 스크립트만 허용합니다.
 ```sh
 npm ci
-npm run check
-npm run dry-run
+npm run check            # 타입 검사
+npm run dry-run          # 번들·Assets 검사(배포 안 함)
 npm run dev -- --ip 127.0.0.1 --port 18787
-# 별도 셸에서:
-npm test
+# 다른 셸:
+BASE_URL=http://127.0.0.1:18787 npm test
+node tools/verify-static.mjs        # public/ 의 sha256 을 static-manifest.tsv 와 대조, 한도 수치 출력
 ```
-
-`GET /`는 정적 준비중 HTML, `GET /health`와 `/api/health`는 `REPL_CD=000000`인 JSON입니다. HEAD는 본문이 없습니다. 미구현 API는 404, Worker의 GET/HEAD 외 메서드는 405입니다. 헬스 응답을 업무 API 이식 완료로 해석하면 안 됩니다.
-
-Assets 우선 서빙이며 `/api/*`, `/health`만 Worker 우선입니다. 정적 파일과 API 경로를 겹치지 않게 유지합니다. Worker가 호출되는 경로는 Free 요청 한도를 소비합니다. 실제 업무 데이터의 공개 승인·비식별화·JSON 계약 검증은 후속 단계입니다. 기준 응답 수집물은 커밋하지 않습니다.
+기준 응답 수집물이 있으면(저장소에 없음) 전체 비교: `node tools/compare-baseline.mjs --base http://127.0.0.1:18787 --baseline <수집 디렉터리>`.
+브라우저 점검(Playwright 는 의존성이 아님): `NODE_PATH=<playwright 상위 node_modules> node tools/browser-check.mjs http://127.0.0.1:18787`.
 
 ## 배포 준비 (아직 실제 배포하지 않음)
+Cloudflare Workers Free 계정, Workers & Pages → Create application → GitHub → 이 저장소. Worker 이름 `ipcast-recovery-cf`, production 브랜치 `main`, 빌드 명령 비움, 배포 명령 `npx wrangler deploy`. GitHub 연결 승인은 사용자가 수행합니다. 유료 플랜·유료 바인딩을 추가하지 않습니다([공식 한도](https://developers.cloudflare.com/workers/platform/limits/), [Assets 과금](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)). 커스텀 도메인은 활성 Cloudflare zone 이 필요합니다. 실제 계정 배포·부하·CPU 실측은 미검증입니다.
 
-Cloudflare에서 Workers Free 계정을 사용합니다. Workers & Pages → Create application → GitHub → 새 저장소 선택. Worker 이름은 `ipcast-recovery-cf`, production 브랜치는 `main`, 루트는 저장소 루트, 빌드 명령은 비워 두고, 배포 명령은 `npx wrangler deploy`입니다. GitHub 연결 승인은 사용자가 수행합니다. 유료 플랜·유료 바인딩을 추가하지 않습니다.
-
-Static Assets 요청은 무료·무제한이고 저장 추가 요금이 없지만, Worker 실행은 무료 한도가 적용됩니다([공식 과금 문서](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)). 무료 요청·CPU·파일 제약은 [공식 한도](https://developers.cloudflare.com/workers/platform/limits/)를 배포 시 다시 확인합니다.
-
-커스텀 도메인은 활성 Cloudflare zone 소유가 필요합니다. Settings → Domains & Routes → Add → Custom Domain에서 연결합니다. 도메인 구입 비용까지 무료라는 의미는 아닙니다([공식 절차](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)). 기본 workers.dev 주소도 사용할 수 있습니다.
-
-실제 계정 배포, 무료 한도에서의 부하·CPU 측정, 업무 화면/API 동등성은 아직 미검증입니다. PC의 Tomcat·DB·스텁을 런타임에서 호출하지 않습니다.
+## 한도 수치 (2026-12-02, `node tools/verify-static.mjs`)
+public 파일 337개(+`_headers`·`_redirects`) / Workers 정적 파일 한도 20,000개, 파일당 최대 2,528,044 B(2.41 MiB) / 25 MiB, 합계 71,257,233 B(67.96 MiB), GitHub 100 MB 파일 한도 미만. Assets 별도 합계 한도는 공식 문서에서 확인되지 않았습니다.
 
 ## 단독 가동 계약
-
-커밋된 `public/`·`src/`·향후 공개 승인 `data/`만 사용합니다. `git clone` → `npm ci` → `npx wrangler deploy`로 배포하며 기존 저장소·운영 PC·외부 운영 사이트의 응답을 빌드 또는 런타임에 요구하지 않습니다. 추출 도구는 자동 실행하지 않습니다.
-
-후속 이식 시 실제 참조되는 HTML·이미지·폰트·CSS·JS 및 원본 읽기 API JSON을 모두 이 저장소에 포함하고, 출처·추출일·해시는 MANIFEST.md에 기록합니다. 이 기록은 가동 설정으로 사용하지 않습니다. 합성 업무 데이터는 넣지 않습니다. HTML/CSS/JS 외부 URL을 전수 검사해 필요한 의존을 로컬 자원·상대경로로 바꾸고, 사라진 링크는 제거·대체해야 합니다.
-
-정적 파일은 버전당 20,000개, 파일당 25 MiB 이하이며 GitHub의 파일 100 MiB 제한보다 작은 범위로 관리합니다. 합계 바이트와 참조 여부도 매 이식 때 기록합니다. 저장소는 가능하면 1 GB 미만으로 유지합니다([GitHub 공식 안내](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)). Assets의 별도 합계 한도는 공식 문서에서 미확인입니다.
-
-검증은 새 클론에서 `npm ci`, 타입검사, dry-run, 로컬 dev와 `npm test`를 실행합니다. 현재 검증은 준비중 정적 화면과 헬스 API만 포함합니다. 실제 공개 화면·읽기 API 계약, 외부 호출 부재, 자원 참조 완결성은 후속 이식 후 같은 방식으로 확대 검증합니다.
+커밋된 `public/`·`src/` 만 사용합니다. `git clone` → `npm ci` → `npx wrangler deploy`. 기존 저장소·운영 PC·외부 운영 사이트의 응답을 빌드/런타임에 요구하지 않습니다. 추출 도구(`tools/extract-*.mjs`, `build-snapshots.mjs`)는 일회성이며 자동 실행하지 않습니다. 업무 데이터는 합성하지 않습니다.

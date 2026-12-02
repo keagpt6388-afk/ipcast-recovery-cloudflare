@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <style>
+      .a {
+        fill: none;
+      }
+
+      .b {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <title>file_down</title>
+  <path class="a" d="M0,0H24V24H0Z"/>
+  <path class="b" d="M14,2H6A1.9973,1.9973,0,0,0,4.01,4L4,20a1.9973,1.9973,0,0,0,1.99,2H18a2.0059,2.0059,0,0,0,2-2V8ZM6,20V4h7V9h5V20Z"/>
+</svg>

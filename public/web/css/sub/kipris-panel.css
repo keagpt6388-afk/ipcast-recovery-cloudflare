@@ -1,0 +1,24 @@
+/* [KIPRIS] ICT기술 하단 KIPRIS 공개 공보 패널 */
+.kipris-panel { margin-top: 10px; margin-bottom: 40px; color: #333; font-size: 14px; line-height: 1.6; }
+.kipris-panel .kipris-title { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+.kipris-panel .k { display: inline-block; min-width: 72px; color: #666; font-weight: 600; margin-right: 6px; }
+.kipris-panel .kipris-loading { color: #666; }
+.kipris-panel .kipris-notice { border: 1px solid #dee3eb; background: #f7f9fc; padding: 16px 20px; border-radius: 4px; }
+.kipris-panel .kipris-notice p { margin-top: 4px; }
+.kipris-panel .kipris-notice-error { border-color: #e3b8b8; background: #fdf6f6; }
+.kipris-panel .kipris-info { background: #fff8e6; border: 1px solid #f0dca6; padding: 8px 14px; margin-bottom: 10px; border-radius: 4px; }
+.kipris-panel .kipris-meta { background: #fff; border: 1px solid #dee3eb; padding: 12px 20px; margin-bottom: 14px; }
+.kipris-panel .kipris-meta li { margin: 2px 0; }
+.kipris-panel .kipris-meta a { margin-left: 8px; color: #1a56db; text-decoration: underline; }
+.kipris-panel .kipris-body { background: #fff; border: 1px solid #dee3eb; padding: 16px 20px; }
+.kipris-panel .kipris-label { font-weight: 700; margin-bottom: 4px; }
+.kipris-panel .kipris-count .num { font-size: 24px; font-weight: 700; word-break: break-all; }
+.kipris-panel .kipris-scope, .kipris-panel .kipris-codes, .kipris-panel .kipris-note { margin: 6px 0; }
+.kipris-panel .code { display: inline-block; font-size: 12px; padding: 0 8px; border-radius: 10px; background: #eef0f4; color: #444; margin: 0 4px 2px 0; }
+.kipris-panel .kipris-candidate { background: #fff3d6; color: #8a5a00; padding: 6px 12px; border-radius: 4px; margin: 6px 0; }
+.kipris-panel .kipris-note { color: #8a5a00; }
+.kipris-panel .kipris-recent h4 { font-size: 16px; font-weight: 700; margin: 16px 0 8px; }
+.kipris-panel .kipris-item { border-top: 1px solid #eef0f4; padding: 10px 0; }
+.kipris-panel .kipris-item .title { font-weight: 700; word-break: break-all; }
+.kipris-panel .kipris-item .row { display: flex; flex-wrap: wrap; gap: 2px 18px; word-break: break-all; }
+@media (max-width: 740px) { .kipris-panel .k { min-width: 0; } }

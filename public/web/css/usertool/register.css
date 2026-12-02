@@ -1,0 +1,58 @@
+@charset "utf-8";
+/* 회원가입 */
+.ipoffice-container { background: #002998; min-height: 100%; }
+/* [복구] 공통 헤더(ipcast-header)와 함께 쓰는 로그인 화면의 배너 높이·문구 배치(join.css 와 동일 규칙, 로그인 전용 범위) */
+.ipoffice-container .banner-wrap { height: 250px; }
+.ipoffice-container .banner-wrap .banner-text { display: block; table-layout: auto; text-align: center; height: auto; }
+.ipoffice-container .banner-wrap .banner-text .text-area { display: block; width: 100%; margin-top: 170px; }
+.ipoffice-container .banner-wrap .banner-text .text-area h3 { font-size: 22px; line-height: 22px; }
+.ipoffice-container #info_container { width: 100%; position: relative; padding-top: 80px; padding-bottom: 100px; transition: padding-top .25s ease; }
+.ipoffice-container #info_container .form { width: 400px; height: auto; display: block; margin: 0 auto; }
+.ipoffice-container #info_container .form .welcome-messege { text-align: center; font-size: 3.5rem; color: #fff; font-weight: 700; margin-bottom: 30px; line-height: 35px; }
+
+.ipoffice-container #info_container .form .input-area-wrap { background: #fff; border-radius: 5px; padding: 20px; box-shadow: 0 5px 8px 3px rgba(0,0,0,0.1); }
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row { margin-bottom: 10px; }
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row:last-child { margin-bottom: 0; }
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row .title { display: block; font-size: 1.4rem; font-weight: 600; margin-bottom: 5px; color: #61646C; cursor: default; }
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row .title .imp { color: #EF0003; margin-left: 2px; font-weight: 300; }
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row input[type=text],
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row input[type=password] { width: 100%; height: 48px; border: none; background: #fff; border-radius: 4px; outline: 0; padding: 0 10px; font-size: 1.5rem; margin-bottom: 10px; border: 1px solid #e5e5e5; font-weight: 400; cursor: pointer; }
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row input[type=text]:focus,
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row input[type=password]:focus,
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row input[type=text]:active,
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row input[type=password]:active { border-color: #91AFFF; border-width: 2px; }
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row input[type=text]:last-child,
+.ipoffice-container #info_container .form .input-area-wrap .input-area .row input[type=password]:last-child { margin-bottom: 0; }
+
+.ipoffice-container #info_container .form .input-area-wrap .input-area button { background: #002998; border: none; width: 100%; border-radius: 4px; display: block; font-size: 1.5rem; color: #fff; font-weight: 500; line-height: 55px; margin-top: 20px; height: 55px; box-shadow: 0 2px 5px 0 rgba(0,0,0,0.1); transition: box-shadow .25s ease,background .25s ease; outline: 0; }
+.ipoffice-container #info_container .form .input-area-wrap .input-area button:hover { background: #105FFF; box-shadow: 0 5px 8px 0 rgba(0,0,0,0.15); }
+
+.ipoffice-container #info_container .form .social { margin-top: 30px; }
+.ipoffice-container #info_container .form .social button { width: 100%; display: block; height: 40px; border: none; color: #fff; border-radius: 4px; transition: background .25s ease; outline: 0; }
+.ipoffice-container #info_container .form .social button img { width: 20px; margin-right: 5px; }
+.ipoffice-container #info_container .form .social button.facebook { margin-bottom: 10px; background: #4C69BA; }
+.ipoffice-container #info_container .form .social button.facebook:hover { background: #3C5393; }
+.ipoffice-container #info_container .form .social button.google { background: #e24530; margin-bottom: 10px; }
+.ipoffice-container #info_container .form .social button.google:hover { background: #d5341e; }
+.ipoffice-container #info_container .form .social button.linkedin { background: #1388C8; }
+.ipoffice-container #info_container .form .social button.linkedin:hover { background: #0776B3; }
+.ipoffice-container #info_container .form .social button.naver { background: #19ce60; margin-bottom: 10px;}
+.ipoffice-container #info_container .form .social button.naver:hover { background: #0DB750; }
+
+
+@media all and (max-width:740px)
+{
+	.ipoffice-container #info_container { padding-top: 60px; }
+}
+@media all and (max-width:500px)
+{
+	.ipoffice-container #info_container { padding-left: 30px; padding-right: 30px; }
+	.ipoffice-container #info_container .form { width: 100%; }
+	.ipoffice-container #info_container .form .input-area-wrap .input-area .row input[type=text],
+	.ipoffice-container #info_container .form .input-area-wrap .input-area .row input[type=password] { height: 45px; }
+}
+
+.ipoffice-container #info_container .form .etc { text-align: center; margin-top: 20px; }
+.ipoffice-container #info_container .form .etc a { font-size: 1.2rem; color: #fff; cursor: pointer; font-weight: 300; line-height: 15px; font-weight: 500; }
+.ipoffice-container #info_container .form .etc a:hover { text-decoration: underline; }
+.ipoffice-container #info_container .form .etc a img { width: 12px; height: 12px; display: inline-block; line-height: 15px; margin-top: 4px; margin-right: 4px; }

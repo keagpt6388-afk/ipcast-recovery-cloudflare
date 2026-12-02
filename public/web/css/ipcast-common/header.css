@@ -1,0 +1,54 @@
+@charset "utf-8";
+
+/* header */
+.header-container { position: relative; width: 100%; }
+.header-wrap { position: absolute; top: 0; left: 0; width: 100%; z-index: 90; transition: background .25s ease; }
+/*.header-wrap:hover { background: #000a23; }*/
+/*.header-wrap:hover .sub-nav { bottom: auto; }*/
+.header-wrap .header { position: relative; width: 1200px; margin: 0 auto; }
+.header-wrap .header .logo-area { float: left; margin-top: 9px; }
+.header-wrap .header .logo-area a img { width: 135px; height: 53px; }
+.header-wrap .header .gnb-area { float: right; }
+.header-wrap .header .gnb-area ul.gnb li { float: left; display: inline-block; text-align: center; width: 130px; line-height: 70px; }
+.header-wrap .header .gnb-area ul.gnb li a { color: #fff; font-size: 14px; opacity: .7; }
+.header-wrap .header .gnb-area ul.gnb li a:hover { opacity: 1; }
+.header-wrap .sub-nav { display: none; position: absolute; bottom: 100%; left: 0; width: 100%; background: rgba(0,10,35,.8); transition: bottom .25s ease; }
+.header-wrap .sub-nav:after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 35px; background: url(../../img/common/head_shadow.png);}
+.header-wrap .sub-nav .sub-area { width: 1200px; margin: 0 auto; }
+.header-wrap .sub-nav .sub-area .sub { float: right; width: 650px; padding: 30px 0; }
+.header-wrap .sub-nav .sub-area .sub ul { float: left; display: inline-block; text-align: center; width: 130px; }
+.header-wrap .sub-nav .sub-area .sub ul li { width: 100%; line-height: 30px; cursor: pointer; }
+.header-wrap .sub-nav .sub-area .sub ul li a { font-size: 14px; color: #fff; opacity: .7; }
+.header-wrap .sub-nav .sub-area .sub ul li:hover a { opacity: 1; }
+
+/* background effect */
+.banner-wrap { 
+		width: 100%; height: 620px; overflow: hidden; position: relative; 
+		background: #060a39; /* Old browsers */
+		background: -moz-linear-gradient(45deg,  #060a39 0%, #005290 100%); /* FF3.6-15 */
+		background: -webkit-linear-gradient(45deg,  #060a39 0%,#005290 100%); /* Chrome10-25,Safari5.1-6 */
+		background: linear-gradient(45deg,  #060a39 0%,#005290 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#060a39', endColorstr='#005290',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */ 
+	}
+.banner-wrap .banner-effect { position: absolute; left: 0; right: 0; top: 0; bottom: 0; opacity: .6; }
+.banner-wrap .banner-text { position: relative; display: table; table-layout: fixed; width: 1200px; height: 100%; margin: 0 auto; }
+.banner-wrap .banner-text .text-area { display: table-cell; width: 50%; vertical-align: middle; color: #fff; }
+.banner-wrap .banner-text .text-area h3 { font-size: 37px; line-height: 37px; font-weight: 400; }
+.banner-wrap .banner-text .text-area h1 { font-size: 75px; line-height: 75px; margin: 15px 0 50px; }
+.banner-wrap .banner-text .text-area p { font-size: 17px; line-height: 2; }
+.banner-wrap .banner-text .img-area { display: table-cell; width: 50%; vertical-align: middle; text-align: right; padding-top: 100px;}
+.banner-wrap .banner-text .img-area img { width: 450px; height: 412px; }
+
+/* footer */
+.footer-container { width: 100%; text-align: center; line-height: 40px; background: #020a15; }
+.footer-container p { color: #49515d; font-size: 12px; }
+
+
+/* login */
+.login { width: 100%; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.25);}
+.login .login-area { width: 1200px; margin: 0 auto;  text-align: right;}
+.login .login-area .login-input input.text-input { width: 150px; display: inline-block; height: 30px; border-radius: 3px; border: 0; background: rgba(255,255,255,0.2); transition: background .25s ease; color: #fff; margin-right: 3px;}
+.login .login-area .login-input input.text-input:hover { background: rgba(255,255,255,0.25); }
+.login .login-area .login-input .btn-wrap button { height: 30px; line-height: 30px; font-size: 12px; min-width: 70px; border-radius: 3px; }
+.login .login-area .login-input .user-name { color: #fff; margin-right: 10px; position: relative; top: 2px; }
+.login .login-area .login-input .user-name img { position: relative; top: 4px; width: 20px; }

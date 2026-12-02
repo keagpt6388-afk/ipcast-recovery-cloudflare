@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <style>
+      .a {
+        fill: none;
+      }
+
+      .b {
+        opacity: 0.3;
+      }
+    </style>
+  </defs>
+  <title>up_down_down_ico</title>
+  <path class="a" d="M0,0H24V24H0Z"/>
+  <polygon class="b" points="12 5.83 15.17 9 16.58 7.59 12 3 7.41 7.59 8.83 9 12 5.83"/>
+  <polygon points="11.99 18.17 8.82 15 7.41 16.41 11.99 21 16.58 16.41 15.16 15 11.99 18.17"/>
+</svg>

@@ -1,0 +1,15 @@
+# 기준 응답(Tomcat)의 Content-Type 재현. Workers Assets 는 확장자(.hs/.jsp)를 몰라 기본 타입이 달라질 수 있다.
+/*.hs
+  Content-Type: text/html;charset=UTF-8
+/web/template/*
+  Content-Type: text/html;charset=UTF-8
+/web/thirdparty/hstree/template/*
+  Content-Type: text/html;charset=UTF-8
+/robots.txt
+  Content-Type: text/plain;charset=UTF-8
+/sitemap.xml
+  Content-Type: application/xml;charset=UTF-8
+/
+  Content-Type: text/html;charset=UTF-8
+/web/img/common/favicon.ico
+  Content-Type: image/x-icon

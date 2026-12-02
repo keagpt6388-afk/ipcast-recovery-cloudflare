@@ -1,0 +1,4 @@
+# 비로그인 접근 302 (기준: PublicLoginRequiredInterceptor 의 /mypage/**, /portfolio/**, /sub/mypage/**)
+/mypage/* /login/loginForm.hs 302
+/portfolio/* /login/loginForm.hs 302
+/sub/mypage/* /login/loginForm.hs 302

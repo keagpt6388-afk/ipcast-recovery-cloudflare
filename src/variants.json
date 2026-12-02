@@ -1,0 +1,32 @@
+{
+ "/sub/prepare/prepare.hs": {
+  "fromSite=IPCAST&SUI_MIDID=SUI_EVENT_SUIT": "/_snap/sub/prepare/prepare.hs/fromSite=IPCAST_SUI_MIDID=SUI_EVENT_SUIT.hs",
+  "fromSite=IPCAST&SUI_MIDID=SUI_PAT_ADV": "/_snap/sub/prepare/prepare.hs/fromSite=IPCAST_SUI_MIDID=SUI_PAT_ADV.hs",
+  "": "/_snap/sub/prepare/prepare.hs/default.hs"
+ },
+ "/sub/standard/standard.hs": {
+  "": "/_snap/sub/standard/standard.hs/default.hs",
+  "categoryType=C01": "/_snap/sub/standard/standard.hs/categoryType=C01.hs",
+  "categoryType=C02": "/_snap/sub/standard/standard.hs/categoryType=C02.hs"
+ },
+ "/sub/ict/ict.hs": {
+  "": "/_snap/sub/ict/ict.hs/default.hs",
+  "categoryType=C03": "/_snap/sub/ict/ict.hs/categoryType=C03.hs",
+  "categoryType=C04": "/_snap/sub/ict/ict.hs/categoryType=C04.hs",
+  "categoryType=C05": "/_snap/sub/ict/ict.hs/categoryType=C05.hs",
+  "categoryType=C06": "/_snap/sub/ict/ict.hs/categoryType=C06.hs",
+  "categoryType=C07": "/_snap/sub/ict/ict.hs/categoryType=C07.hs",
+  "categoryType=C08": "/_snap/sub/ict/ict.hs/categoryType=C08.hs"
+ },
+ "/sub/notice/noticeDetail.hs": {
+  "noticeSeq=1": "/_snap/sub/notice/noticeDetail.hs/noticeSeq=1.hs",
+  "": "/_snap/sub/notice/noticeDetail.hs/default.hs"
+ },
+ "/sub/data/dataDetail.hs": {
+  "dataSeq=1": "/_snap/sub/data/dataDetail.hs/dataSeq=1.hs"
+ },
+ "/search/searchResult.hs": {
+  "": "/_snap/search/searchResult.hs/default.hs",
+  "q=5G": "/_snap/search/searchResult.hs/q=5G.hs"
+ }
+}

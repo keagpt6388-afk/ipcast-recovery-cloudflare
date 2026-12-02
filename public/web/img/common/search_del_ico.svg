@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <style>
+      .a {
+        fill: none;
+      }
+
+      .b {
+        fill: #14244c;
+      }
+    </style>
+  </defs>
+  <title>search_del_ico</title>
+  <path class="a" d="M0,0H24V24H0Z"/>
+  <path class="b" d="M12,2A10,10,0,1,0,22,12,10.0294,10.0294,0,0,0,12,2Zm5,11H7V11H17Z"/>
+</svg>

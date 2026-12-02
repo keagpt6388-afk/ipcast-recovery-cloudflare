@@ -1,0 +1,36 @@
+/* [ETSI] 표준기술 하단 ETSI 실데이터 패널 */
+.etsi-panel { margin-top: 10px; margin-bottom: 40px; color: #333; font-size: 14px; line-height: 1.6; }
+.etsi-panel .etsi-title { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+.etsi-panel .k { display: inline-block; min-width: 72px; color: #666; font-weight: 600; margin-right: 6px; }
+.etsi-panel .etsi-loading { color: #666; }
+.etsi-panel .etsi-notice { border: 1px solid #dee3eb; background: #f7f9fc; padding: 16px 20px; border-radius: 4px; }
+.etsi-panel .etsi-notice p { margin-top: 4px; }
+.etsi-panel .etsi-notice-error { border-color: #e3b8b8; background: #fdf6f6; }
+.etsi-panel .etsi-info { background: #fff8e6; border: 1px solid #f0dca6; padding: 8px 14px; margin-bottom: 10px; border-radius: 4px; }
+.etsi-panel .etsi-meta { background: #fff; border: 1px solid #dee3eb; padding: 12px 20px; margin-bottom: 14px; }
+.etsi-panel .etsi-meta li { margin: 2px 0; }
+.etsi-panel .etsi-meta a { margin-left: 8px; color: #1a56db; text-decoration: underline; }
+.etsi-panel .etsi-label-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.etsi-panel .etsi-label-tabs li a { display: block; padding: 6px 14px; border: 1px solid #dee3eb; background: #fff; border-radius: 16px; color: #333; }
+.etsi-panel .etsi-label-tabs li.select a { background: #1a56db; border-color: #1a56db; color: #fff; }
+.etsi-panel .etsi-label-tabs li.off a { color: #888; }
+.etsi-panel .etsi-label-tabs li.select.off a { color: #fff; }
+.etsi-panel .etsi-label { background: #fff; border: 1px solid #dee3eb; padding: 16px 20px; }
+.etsi-panel .etsi-counts { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
+.etsi-panel .etsi-counts .box { flex: 1 1 200px; border: 1px solid #dee3eb; padding: 12px 16px; background: #f7f9fc; }
+.etsi-panel .etsi-counts .num { display: block; font-size: 24px; font-weight: 700; word-break: break-all; }
+.etsi-panel .etsi-counts .cap { display: block; color: #666; font-size: 13px; }
+.etsi-panel .etsi-scope, .etsi-panel .etsi-note { margin: 6px 0; }
+.etsi-panel .etsi-note.warn { color: #8a5a00; }
+.etsi-panel .etsi-recent h4 { font-size: 16px; font-weight: 700; margin: 16px 0 8px; }
+.etsi-panel .etsi-decl { border-top: 1px solid #eef0f4; padding: 10px 0; }
+.etsi-panel .etsi-decl .head { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.etsi-panel .etsi-decl .head .ref { font-weight: 700; }
+.etsi-panel .etsi-decl .head .id, .etsi-panel .etsi-decl .head .date { color: #666; }
+.etsi-panel .etsi-decl .examples { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.etsi-panel .etsi-decl .ex-col { flex: 1 1 280px; min-width: 0; word-break: break-all; }
+.etsi-panel .etsi-decl .ex-col ul li { margin: 2px 0; }
+.etsi-panel .etsi-decl .sub { color: #777; font-size: 12px; margin: 0 4px; }
+.etsi-panel .etsi-decl .none { display: block; color: #888; font-size: 12px; }
+@media (max-width: 740px) {
+	}

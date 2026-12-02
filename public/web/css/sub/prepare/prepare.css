@@ -1,0 +1,22 @@
+@charset "utf-8";
+
+/* ****************** default css ****************** */
+
+/* common css */
+@import url("../../ipcast-common/common.css");
+
+/* ****************** prepare css ****************** */
+.container { height: 100%; }
+.body-container { min-height: calc(100% - 400px); }
+
+.banner-wrap { height: 450px; }
+.banner-wrap .banner-text { display: block; table-layout: auto; text-align: center; height: auto; }
+.banner-wrap .banner-text .text-area { display: block; width: 100%; margin-top: 230px; }
+.banner-wrap .banner-text .text-area h1 { font-size: 45px; line-height: 45px; }
+.banner-wrap .banner-text .text-area h3 { font-size: 22px; line-height: 22px; }
+
+.prepare-section { position: relative; width: 1200px; margin: 0 auto; padding: 120px 0; text-align: center; }
+.prepare-section .prepare-message { font-size: 3rem; line-height: 1.5; color: #333; }
+.prepare-section .prepare-sub { margin-top: 20px; font-size: 1.6rem; line-height: 1.6; color: #777; }
+.prepare-section .btn-wrap { margin-top: 50px; }
+.prepare-section .btn-wrap a { display: inline-block; padding: 0 40px; height: 48px; line-height: 48px; border-radius: 3px; background: #0a44dc; color: #fff; font-size: 1.5rem; text-decoration: none; }
