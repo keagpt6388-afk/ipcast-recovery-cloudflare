@@ -1,0 +1,1 @@
+{"REPL_CD":"000000","REPL_MSG":"Locale, Ui Lang, Data Lang Setting"}

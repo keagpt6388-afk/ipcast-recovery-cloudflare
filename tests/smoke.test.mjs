@@ -28,10 +28,10 @@ test("질의 변형: 카테고리별로 다른 스냅샷", async () => {
   assert.ok(b.includes("&#34;categoryType&#34;:&#34;C04&#34;"));
 });
 
-test("없는 경로는 404 + 오류 본문 4404 B", async () => {
+test("없는 경로는 404 + 오류 본문(도메인 비의존 가공본 4301 B)", async () => {
   const r = await get("/nonexistent-xyz.hs");
   assert.equal(r.status, 404);
-  assert.equal((await r.arrayBuffer()).byteLength, 4404);
+  assert.equal((await r.arrayBuffer()).byteLength, 4301);
 });
 
 test("비로그인 마이페이지·포트폴리오 302", async () => {
@@ -67,4 +67,51 @@ test("robots.txt / sitemap.xml", async () => {
   const s = await get("/sitemap.xml");
   assert.equal(s.status, 200);
   assert.equal((await s.arrayBuffer()).byteLength, 0);
+});
+
+const post = (p, body, cookie) => fetch(base + p, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", ...(cookie ? { Cookie: cookie } : {}) }, body });
+
+test("POST 읽기 API: 봉투·no-store·요청자 정보 없음", async () => {
+  const r = await post("/common/getLocaleLang.hs", undefined, "UI_LOCALE=kr; DATA_LANG=ko; JSESSIONID=secret");
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get("content-type"), "application/json;charset=UTF-8");
+  assert.equal(r.headers.get("cache-control"), "no-store");
+  const t = await r.text();
+  const j = JSON.parse(t);
+  assert.deepEqual(Object.keys(j), ["initBoxs", "result", "aBox"]);
+  assert.equal(j.aBox.uiLang, "KO");
+  assert.equal(j.aBox.uiLocale, "KR");
+  assert.equal(j.aBox.dataLang, "KO");
+  assert.ok(!/secret|JSESSIONID|remoteHost|remoteAddr|"header"/.test(t));
+  assert.equal(j.result.localeList.length, 5);
+});
+
+test("POST setLocaleLang: 수집된 4조합 쿠키, 그 외 400", async () => {
+  const r = await post("/common/setLocaleLang.hs", "uiLocale=JP&uiLang=JA");
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.headers.getSetCookie(), ["UI_LOCALE=jp; Path=/", "UI_LANG=ja; Path=/", "DATA_LANG=jp; Path=/"]);
+  const bad = await post("/common/setLocaleLang.hs", "uiLocale=US&uiLang=KO");
+  assert.equal(bad.status, 400);
+  assert.deepEqual(bad.headers.getSetCookie(), []);
+});
+
+test("POST 빈 목록(공지·자료실·카테고리)과 없는 번호 응답", async () => {
+  assert.equal((await (await post("/sub/notice/getNoticeList.hs")).json()).result.noticeTotalCount, 0);
+  assert.equal((await (await post("/sub/data/getDataList.hs")).json()).result.dataTotalCount, 0);
+  assert.equal((await (await post("/common/getSubCategoryList.hs", "categoryType=C01")).json()).result.REPL_CD, "000000");
+  assert.equal((await (await post("/sub/notice/getNoticeDetail.hs", "noticeSeq=1")).json()).result.REPL_CD, "100101");
+  assert.equal((await (await post("/sub/data/getDataDetail.hs", "dataSeq=1")).json()).result.REPL_CD, "100201");
+});
+
+test("죽은 POST 호출은 404 HTML, POST 대상 URL 의 GET 은 405", async () => {
+  const r = await post("/patent/popup.hs");
+  assert.equal(r.status, 404);
+  assert.equal(r.headers.get("content-type"), "text/html;charset=UTF-8");
+  assert.ok(!(await r.text()).includes("ipcast.kr"));
+  assert.equal((await get("/common/getHeader.hs")).status, 405);
+});
+
+test("404 본문은 도메인 비의존(ipcast.kr 없음)", async () => {
+  const t = await (await get("/nonexistent-xyz.hs")).text();
+  assert.ok(!t.includes("ipcast.kr"));
 });

@@ -1,0 +1,1 @@
+{"upperCateList":[],"upperCatePathList":[],"REPL_CD":"000000","lowerCatePathList":[],"REPL_MSG":"정상","lowerCateList":[]}

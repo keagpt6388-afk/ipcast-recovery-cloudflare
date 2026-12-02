@@ -80,8 +80,8 @@ for (const [url, id] of byUrl) {
   writeFileSync(dest, html);
   manifest.push({ url, id, out, sha: createHash("sha256").update(readFileSync(dest)).digest("hex") });
 }
-// 404 본문(기준 응답과 같은 바이트): /error/error404.hs 와 404 응답 본문이 동일 해시
-writeFileSync(join(pub, "404.html"), readFileSync(join(base, "body", "err_404.bin")));
+// 404 본문: /error/error404.hs 와 같은 본문(기준 해시 동일)을 같은 가공으로 만든 결과. 도메인 비의존 원칙에 따라 ipcast.kr 문자열 없음.
+writeFileSync(join(pub, "404.html"), readFileSync(join(pub, "error", "error404.hs")));
 // 고정 응답 본문(수집 응답 그대로): etsi/kipris 현재 호스팅 응답(403·400), robots.txt, sitemap.xml
 import { copyFileSync } from "node:fs";
 mkdirSync(join(repo, "src", "responses"), { recursive: true });

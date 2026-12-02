@@ -204,7 +204,7 @@
 	
 
 
-<link rel="canonical" href="https://ipcast.kr/error/error404.hs">
+<link rel="canonical" href="/error/error404.hs">
 
 
 <meta http-equiv="Content-type" content="text/html;charset=utf-8">
@@ -216,7 +216,6 @@
 <meta name="robots" content="index,follow">
 <meta name="googlebot" content="index,follow,snippet,archive">
 <meta name="naver-site-verification" content="">
-<meta property="og:url" content="https://ipcast.kr/error/error404.hs">
 
 
 <link rel="shortcut icon" href="/web/img/common/favicon.ico">
@@ -264,7 +263,7 @@ var CONTEXT = {
   THIRDPARTY : '/web/thirdparty',
   JSP : '/WEB-INF/jsp/web',
   TEMPLATE : '/web/template',
-  CANONICAL : 'https://ipcast.kr/error/error404.hs',
+  CANONICAL : '/error/error404.hs',
   LUANHCER_URL: ''
 };
 
@@ -308,7 +307,7 @@ var SESSION = {
 <script type="text/javascript">
 	function goBack() {
 		// 뒤로 갈 히스토리가 있고 우리 시스템에서 링크를 통해 유입된 경우
-		if (document.referrer && document.referrer.indexOf('ipcast.kr') !== -1) {
+		if (document.referrer && document.referrer.indexOf(location.host) !== -1) {
 			history.back(); // 뒤로 이동
 		}
 		// 히스토리가 없거나 링크가 아닌 URL을 통해 직접적으로 유입된 경우

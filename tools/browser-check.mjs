@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
 const base = process.argv[2];
 if (!base) { console.error("usage: <base url>"); process.exit(2); }
 const pages = ["/", "/sub/standard/standard.hs?categoryType=C01", "/sub/standard/standard.hs?categoryType=C02",
-  "/sub/ict/ict.hs?categoryType=C03", "/sub/ict/ict.hs?categoryType=C05", "/sub/intro/intro.hs", "/sub/notice/noticeList.hs", "/login/loginForm.hs"];
+  "/sub/ict/ict.hs?categoryType=C03", "/sub/ict/ict.hs?categoryType=C05", "/sub/intro/intro.hs", "/sub/notice/noticeList.hs", "/sub/data/dataList.hs", "/login/loginForm.hs", "/report/reportResult.hs", "/search/searchResult.hs"];
 const b = await chromium.launch();
 let bad = 0;
 for (const w of [1200, 360]) for (const path of pages) {
